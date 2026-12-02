@@ -1,0 +1,12 @@
+flowchart TD
+    Traffic["Live Production Requests"] --> Telemetry["Collect SLIs (Good Events / Valid Events)"]
+    Telemetry --> Eval["Evaluate Rolling 30-Day SLO Window"]
+    Eval --> Budget{"Error Budget Remaining > 0?"}
+
+    Budget -->|"Yes (Budget Healthy)"| Ship["Allow Normal Feature Releases & Chaos Drills"]
+    Budget -->|"Fast Burn Alert (e.g., 2% Budget in 1h)"| Page["Page On-Call Engineer Immediately"]
+    Budget -->|"No (Budget Exhausted)"| Freeze["Freeze Non-Critical Releases; Prioritize Reliability Work"]
+
+    Freeze --> Postmortem["Blameless Postmortem & Remediation"]
+    Postmortem --> Traffic
+    Ship --> Traffic

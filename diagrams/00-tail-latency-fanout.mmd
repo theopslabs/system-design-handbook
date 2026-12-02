@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant C as Client
+    participant Agg as Aggregator Service
+    participant S1 as Leaf Service 1 (Fast: 8 ms)
+    participant S2 as Leaf Service 2 (Fast: 10 ms)
+    participant S3 as Leaf Service 3 (Slow p99: 140 ms)
+    participant S3b as Leaf Service 3 Replica (Hedged: 12 ms)
+
+    Note over C,S3: Unhedged Parallel Fan-Out (Total Latency = max(leaf latencies))
+    C->>Agg: GET /dashboard
+    par Parallel RPC Dispatch
+        Agg->>S1: RPC GetProfile()
+        Agg->>S2: RPC GetPreferences()
+        Agg->>S3: RPC GetRecommendations()
+    end
+    S1-->>Agg: 200 OK (8 ms)
+    S2-->>Agg: 200 OK (10 ms)
+    S3-->>Agg: 200 OK (140 ms - GC pause / contention)
+    Agg-->>C: 200 OK (142 ms total)
+
+    Note over C,S3b: Hedged Request Mitigation (Fire backup if > p95 threshold)
+    C->>Agg: GET /dashboard
+    Agg->>S3: RPC GetRecommendations() [Primary]
+    Note right of Agg: Timer expires at 20 ms without reply
+    Agg->>S3b: RPC GetRecommendations() [Hedged Copy]
+    S3b-->>Agg: 200 OK (12 ms after hedge)
+    Agg-->>C: 200 OK (~34 ms total, cancel slow primary)

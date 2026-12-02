@@ -1,0 +1,12 @@
+flowchart LR
+    Biz["Business & Product Goals"] --> FR["Functional Requirements (Core APIs & User Flows)"]
+    Biz --> NFR["Non-Functional Requirements (Latency, Availability, Durability, Cost)"]
+
+    FR --> Contract["API & Data Contracts (Endpoints, Payloads, Read/Write Ratio)"]
+    NFR --> SLO["SLIs, SLOs & Error Budgets (e.g., 99.95% Availability, p99 < 150 ms)"]
+
+    Contract --> Cap["Capacity Model (Peak QPS, Bandwidth, Storage, Concurrency)"]
+    SLO --> Cap
+
+    Cap --> Arch["Architecture Decisions (Caching, Sharding, Replication, Async Queues)"]
+    SLO --> Arch

@@ -1,0 +1,26 @@
+flowchart LR
+    Client["Client Device (Browser / Mobile)"] -->|"HTTPS / TLS (Public WAN)"| Edge["Edge DNS & CDN (Anycast)"]
+    Edge -->|"L4/L7 Load Balancing"| Gateway["API Gateway / Reverse Proxy"]
+
+    subgraph Compute["Stateless Compute Tier (Horizontally Scalable)"]
+        App1["App Instance 1"]
+        App2["App Instance 2"]
+        AppN["App Instance N"]
+    end
+
+    Gateway --> App1
+    Gateway --> App2
+    Gateway --> AppN
+
+    subgraph State["Stateful Data & Messaging Tier (Fault-Isolated)"]
+        Cache["Distributed Cache (In-Memory)"]
+        Primary["Primary DB Shard (Leader)"]
+        Replica["Read Replica (Follower)"]
+        Queue["Event Broker / Queue"]
+    end
+
+    App1 -->|"Low-Latency Read (< 2 ms)"| Cache
+    App1 -->|"Sync Write (ACID / Quorum)"| Primary
+    App2 -->|"Read Query (May Lag)"| Replica
+    Primary -.->|"Async Replication Stream"| Replica
+    AppN -.->|"Async Event Publish"| Queue

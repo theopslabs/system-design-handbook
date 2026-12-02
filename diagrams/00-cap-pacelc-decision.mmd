@@ -1,0 +1,10 @@
+flowchart TD
+    Start["Distributed Data Store Operation"] --> Partition{"Network Partition (P) Present?"}
+
+    Partition -->|"Yes (Must Choose C vs A)"| CapChoice{"System Priority Under Partition"}
+    CapChoice -->|"Reject Stale / Divergent Writes (PC)"| PC["CP Behavior (e.g., etcd, ZooKeeper, Spanner)"]
+    CapChoice -->|"Serve Potentially Stale Data (PA)"| PA["AP Behavior (e.g., Cassandra, Dynamo-style)"]
+
+    Partition -->|"No (Normal Operation: Else E)"| ElseChoice{"Normal-State Priority (L vs C)"}
+    ElseChoice -->|"Minimize Read/Write Latency (EL)"| EL["Low Latency via Local/Async Replicas (e.g., Cassandra, DynamoDB default)"]
+    ElseChoice -->|"Guarantee Linearizable Reads (EC)"| EC["Strong Consistency via Quorum/Leader Sync (e.g., Spanner, Raft KV)"]
