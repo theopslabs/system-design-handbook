@@ -1,7 +1,7 @@
 # Module NN: <Module Title>
 
 > **Module ID:** `NN-<slug>`
-> **Languages:** English | [မြန်မာ (Burmese)](README.my.md)
+> **Languages:** English | ``[မြန်မာ (Burmese)](README.my.md)``
 > **Status:** `In Progress`
 > **Prerequisites:** ``[Module XX](../XX-slug/README.md)`` *(or `None` for Module 00)*
 > **Estimated Study Time:** `<X–Y hours>`

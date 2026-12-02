@@ -1,0 +1,10 @@
+flowchart LR
+    Edge["Edge Traffic (10,000 Peak QPS)"] -->|"CDN Static/Cache Offload (40%)"| CDN["CDN Edge Cache (4,000 QPS)"]
+    Edge -->|"Origin Traffic (6,000 Peak QPS)"| LB["L7 Load Balancer & API Pods"]
+
+    LB -->|"85% Reads (5,100 QPS)"| Cache["Distributed Cache (90% Hit Ratio)"]
+    Cache -->|"90% Cache Hits (4,590 QPS)"| Hit["Fast In-Memory Reply"]
+    Cache -->|"10% Cache Misses (510 QPS)"| ReadDB["Read Replicas (510 QPS)"]
+
+    LB -->|"15% Writes (900 QPS)"| PrimaryDB["Primary DB Cluster (900 Write QPS)"]
+    PrimaryDB -->|"Replication Factor 3x + Indexes"| Storage["5-Year Total Replicated Storage"]

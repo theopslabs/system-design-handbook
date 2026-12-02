@@ -28,8 +28,8 @@ Tracks phase completion, automated quality gates, editorial review, and user app
 
 | ID | Module | Path | Status | Automated Gate | Editorial Review | Diagrams | Approval Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `00` | Fundamentals & Distributed Systems Core | `docs/00-fundamentals/README.md` | `In Review` | `Passed` | `Passed` | `3` | Authored 11 sections, 3 `.mmd` diagrams, 2 verified Python scripts |
-| `01` | Requirements Analysis, SLAs & Capacity Planning | `docs/01-requirements/README.md` | `Planned` | `Pending` | `Pending` | `0` | Depends on `00` |
+| `00` | Fundamentals & Distributed Systems Core | `docs/00-fundamentals/README.md` | `Approved` | `Passed` | `Passed` | `3` | Authored 11 sections + Burmese `README.my.md`, 3 `.mmd` diagrams, 2 verified Python scripts |
+| `01` | Requirements Analysis, SLAs & Capacity Planning | `docs/01-requirements/README.md` | `In Review` | `Passed` | `Passed` | `3` | Authored 11 sections + Burmese `README.my.md`, 3 `.mmd` diagrams, 2 verified Python scripts |
 | `02` | Architecture Patterns & System Decomposition | `docs/02-architecture-patterns/README.md` | `Planned` | `Pending` | `Pending` | `0` | Depends on `00`, `01` |
 | `03` | Networking, Protocols & Edge Delivery | `docs/03-networking/README.md` | `Planned` | `Pending` | `Pending` | `0` | Depends on `00`, `01` |
 | `04` | Databases, Storage Engines & Data Modeling | `docs/04-databases/README.md` | `Pending` | `Pending` | `Pending` | `0` | Depends on `00`–`02` |
@@ -49,3 +49,4 @@ Tracks phase completion, automated quality gates, editorial review, and user app
 | :--- | :--- | :--- | :--- |
 | `2026-12-02` | Phase 1 Implementation Plan | `Approved` | Approved repository layout, 12-module roadmap, and `AGENTS.md` governance |
 | `2026-12-02` | Phase 1 Deliverables & Module `00` Plan | `Approved` | User reviewed Phase 1 and approved Module `00-fundamentals` implementation plan |
+| `2026-12-02` | Module `00` (`README.md` + `README.my.md`) & Bilingual Rule | `Approved` | Approved Module `00` and requested Burmese `README.my.md` for all modules; started Module `01` |
